@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-212349-90EC-VizingCartesianProductDominationConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, let $\\gamma(G)$ be the minimum size of a dominating set. A set $D \\subseteq V(G)$ dominates $G$ if every vertex outside $D$ is adjacent to a vertex in $D$.\n\nThe Cartesian product $G\\mathbin{\\square}H$ has vertex set $V(G)\\times V(H)$. Two vertices $(g,h)$ and $(g',h')$ are adjacent precisely when $g=g'$ and $hh'\\in E(H)$, or $h=h'$ and $gg'\\in E(G)$.\n\nVizing conjectured that for every pair of finite simple graphs $G,H$,\n$$\n\\gamma(G\\mathbin{\\square}H)\\geq\\gamma(G)\\gamma(H).\n$$",
+          "title": "Vizing’s conjecture on domination in Cartesian products of graphs",
+          "value": "The conjecture asks for a lower bound on the size of a smallest dominating set of the product in terms of the two factor domination numbers alone. The proposed coefficient $1$ is sharp, since equality holds when one graph is a single vertex."
+        },
+        "zh": {
+          "statement": "对有限简单图 $G$，用 $\\gamma(G)$ 表示支配集的最小大小。若 $D\\subseteq V(G)$ 以外的每个顶点都与 $D$ 中的某个顶点相邻，则称 $D$ 为 $G$ 的支配集。\n\n笛卡尔积 $G\\mathbin{\\square}H$ 的顶点集为 $V(G)\\times V(H)$。两个顶点 $(g,h)$ 和 $(g',h')$ 相邻，当且仅当 $g=g'$ 且 $hh'\\in E(H)$，或 $h=h'$ 且 $gg'\\in E(G)$。\n\nVizing 猜想对任意两个有限简单图 $G,H$ 都有\n$$\n\\gamma(G\\mathbin{\\square}H)\\geq\\gamma(G)\\gamma(H).\n$$",
+          "title": "Vizing 关于图的笛卡尔积支配数的猜想",
+          "value": "该猜想只用两个因子的支配数来给出积图最小支配集大小的下界。当一个因子是单顶点图时等号成立，因此猜想中的系数 $1$ 是最优的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vadim G. Vizing"
+        ],
+        "locator": "Vizing (1968), §3, Russian print p. 126 (PDF p. 10), first paragraph. It credits Vizing (1963), reference [31]. Modern formulation in Bréšar et al. (2012), §1, Conjecture 1.1, equation (1), p. 47. Tepeh arXiv:2606.22428v2, §1, p. 2, cites the survey as [3].",
+        "path": "README.md",
+        "prior_credit": "Vadim G. Vizing first posed the problem in 1963, as documented in his 1968 restatement and in the survey by Bréšar et al. Clark and Suen established the universal factor 1/2 in 2000. Aliabadi and Krop give a universal factor 2/3 in arXiv:2607.01109v3, Theorem 1.3. Tepeh records the full conjecture as open in the introduction to arXiv:2606.22428v2.",
+        "revision": "02b2f0387a624bb11d773863a2b284fbb9d5c189",
+        "sha256": "300ffa7192911697e4f58334c29131ab4c9329785b750a60a5709811eab83b7a"
+      },
+      "state": "preparing",
+      "target_digest": "0efc935666bef6c0ebd9cf9d486ff60a26045f83284c0ed27685593ad244b4c7"
+    }
+  }
 }
