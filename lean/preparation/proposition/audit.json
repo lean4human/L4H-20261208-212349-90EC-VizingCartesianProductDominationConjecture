@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each isolated vertex must belong to D. On a graph with no edges, D must contain every vertex.",
+      "clause": "ordinary-domination",
+      "conclusion": "The predicate imposes precisely the outside-vertex neighbor condition for ordinary domination.",
+      "definitions": "Vizing.Dominates is exactly the closed-neighborhood covering condition. Membership in D already covers the selected vertices.",
+      "dependencies": "Mathlib SimpleGraph adjacency and Finset membership.",
+      "hypotheses": "The carrier is finite and G is an undirected loopless SimpleGraph.",
+      "nonvacuity": "Finset.univ satisfies the predicate since there are no outside vertices.",
+      "quantifiers": "For every fixed graph and candidate vertex set D, every vertex outside D must have a neighbor in D.",
+      "scope_and_credit": "Vizing 1968, §3, p. 125, uses radius-one covers and radius zero for edgeless graphs. Bréšar et al. p. 48 and Tepeh v2 §2 use the modern definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty vertex type the empty set is feasible, and the value is zero.",
+      "clause": "least-cardinality",
+      "conclusion": "The value is attained by some dominating set and is no greater than any feasible cardinality.",
+      "definitions": "Nat.sInf on the nonempty set of feasible cardinalities is its minimum.",
+      "dependencies": "Mathlib Nat.sInf_mem, Nat.sInf_le, and Finset.univ.",
+      "hypotheses": "Fintype supplies the full vertex finset.",
+      "nonvacuity": "Finset.univ witnesses feasibility for every graph. The local Lean check verifies attainment and minimality.",
+      "quantifiers": "For each G, the feasible natural numbers range over the cardinalities of all dominating finsets.",
+      "scope_and_credit": "Vizing 1968, §3, p. 125 and Bréšar et al. p. 48 describe this minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty factor gives an empty product. A singleton factor gives a copy of the other graph.",
+      "clause": "cartesian-product",
+      "conclusion": "Mathlib boxProd_adj gives precisely the two adjacency clauses in the manuscript.",
+      "definitions": "SimpleGraph.boxProd changes one coordinate along a factor edge while holding the other coordinate fixed.",
+      "dependencies": "Mathlib SimpleGraph.boxProd, SimpleGraph.boxProd_adj, and Fintype.prod.",
+      "hypotheses": "The factors may be any finite simple graphs.",
+      "nonvacuity": "The product graph exists for all pairs of simple graphs, with a Fintype instance for the product carrier.",
+      "quantifiers": "Product vertices are pairs in the full Cartesian product of the two carriers.",
+      "scope_and_credit": "Vizing 1968, §1, p. 120, Bréšar et al. p. 49, and Tepeh v2 §2 agree on Cartesian adjacency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With an empty carrier, its domination number and that of the product are both zero, giving 0 ≤ 0.",
+      "clause": "all-finite-simple-factors",
+      "conclusion": "The inequality is asserted for every pair of factors in the stated domain.",
+      "definitions": "SimpleGraph is a symmetric irreflexive adjacency relation and Fintype gives the whole finite carrier.",
+      "dependencies": "Mathlib SimpleGraph and Fintype.",
+      "hypotheses": "Finiteness and simplicity are the only graph restrictions. Disconnected graphs and isolated vertices are included.",
+      "nonvacuity": "The quantifiers range over finite graphs of all orders, including singleton graphs and graphs with edges.",
+      "quantifiers": "The target quantifies over two independently chosen finite vertex types and all simple graphs on them.",
+      "scope_and_credit": "Bréšar et al., Conjecture 1.1 and p. 48, quantify over all finite simple graphs. The empty-carrier convention adds a case with equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton factor gives equality and witnesses sharpness of coefficient 1. An empty factor gives equality at zero.",
+      "clause": "product-lower-bound",
+      "conclusion": "The inequality is the source’s γ(G □ H) ≥ γ(G)γ(H) written with the order reversed.",
+      "definitions": "The left side of Lean’s ≤ is the product of the two ordinary domination numbers. The right side is the ordinary domination number of the product graph.",
+      "dependencies": "Natural-number multiplication and order, Vizing.dominationNumber, and SimpleGraph.boxProd.",
+      "hypotheses": "Both factors are finite simple graphs as specified in wishpool_target_prop.",
+      "nonvacuity": "The statement applies to all pairs and the singleton equality is an actual instance.",
+      "quantifiers": "The inequality is universal in the pair of factors.",
+      "scope_and_credit": "Vadim G. Vizing’s 1968 §3 p. 126 restates his 1963 question. Bréšar et al. number the modern form Conjecture 1.1. Aliabadi–Krop v3 Theorem 1.3 gives coefficient 2/3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da94fe2cd4f2b297290ccee24e8d4d43bd89ccccdf64090d60e39a367d906020",
+  "repository": "lean4human/L4H-20261208-212349-90EC-VizingCartesianProductDominationConjecture",
+  "reviewer_operation": "site-review-N7Msw9YzmovK-3s9hm_BdyNgLR3DR97lVEZM2GOUVAI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Vizing’s 1968 original gives the whole inequality in a single question and defines both graph product and external stability number. The manuscript and Lean cover the domain of factor graphs, domination predicate, attained cardinality minimum, Cartesian adjacency and direction of the lower bound. I checked the original printed inequality against the scan, the modern formulation in Bréšar et al. (2012), and the open-status reference in Tepeh v2. The 1963 attribution comes from Vizing’s explicit reference [31] and the corroborating survey. The 1963 page on which the question occurs remains unverified. The empty graph convention contributes only equality cases.",
+  "source_digest": "300ffa7192911697e4f58334c29131ab4c9329785b750a60a5709811eab83b7a",
+  "target_id": "proposition"
+}
