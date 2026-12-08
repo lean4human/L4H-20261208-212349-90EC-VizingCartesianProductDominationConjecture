@@ -24,6 +24,30 @@
           "value": "该猜想只用两个因子的支配数来给出积图最小支配集大小的下界。当一个因子是单顶点图时等号成立，因此猜想中的系数 $1$ 是最优的。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty factor and its product both have domination number zero. Isolated vertices are forced into every dominating set. A singleton factor gives equality.",
+        "correspondence": {
+          "conclusion": "The domination number of the Cartesian product is at least the product of the factor domination numbers.",
+          "correspondence": "Vizing.Dominates and Vizing.dominationNumber encode the cover condition and its minimum. SimpleGraph.boxProd encodes Cartesian adjacency. wishpool_target_prop puts the factor-number product on the lesser side of the inequality.",
+          "definitions": "A dominating set covers all vertices outside it by adjacency, the domination number is its minimum cardinality, and Cartesian adjacency changes one coordinate along a factor edge.",
+          "hypotheses": "Two arbitrary finite simple undirected graphs on independent finite carriers.",
+          "reviewer": "site-review-N7Msw9YzmovK-3s9hm_BdyNgLR3DR97lVEZM2GOUVAI",
+          "scope": "The target captures the full ordinary-domination conjecture. Tepeh’s Question 14 concerns a separate equality for 1-limited domination on connected factors.",
+          "source_statement": "Vizing (1968), Russian original, §3 p. 126 first paragraph, asks whether β(L × K) ≥ β(L)β(K) for two graphs. His p. 125 defines β as the external stability number. Bréšar et al. (2012), Conjecture 1.1, p. 47, give the modern formulation."
+        },
+        "dependencies": "Lean 4.35.0 and the frozen Mathlib revision supply SimpleGraph.boxProd, Fintype for products, Finset and natural-number infima.",
+        "domains": "Two independent finite vertex types with Fintype instances, arbitrary SimpleGraph values, finite dominating sets, and cardinalities in ℕ.",
+        "evidence": {
+          "audit_sha256": "1c3a0f9273bf5cdb25eda8dd5f8b2aa2dda8e96d9391fbd41fd211235e67f42f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da94fe2cd4f2b297290ccee24e8d4d43bd89ccccdf64090d60e39a367d906020"
+        },
+        "nonvacuity": "The full vertex set dominates every graph, so the Nat.sInf is attained. Singleton and larger graphs provide instances of the universal quantifiers.",
+        "preparer": "site-publication-02b2f0387a624bb11d773863a2b284fbb9d5c189",
+        "reviewer": "site-review-N7Msw9YzmovK-3s9hm_BdyNgLR3DR97lVEZM2GOUVAI",
+        "source_sha256": "300ffa7192911697e4f58334c29131ab4c9329785b750a60a5709811eab83b7a",
+        "target_digest": "0efc935666bef6c0ebd9cf9d486ff60a26045f83284c0ed27685593ad244b4c7"
+      },
       "source": {
         "authors": [
           "Vadim G. Vizing"
@@ -34,7 +58,7 @@
         "revision": "02b2f0387a624bb11d773863a2b284fbb9d5c189",
         "sha256": "300ffa7192911697e4f58334c29131ab4c9329785b750a60a5709811eab83b7a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0efc935666bef6c0ebd9cf9d486ff60a26045f83284c0ed27685593ad244b4c7"
     }
   }

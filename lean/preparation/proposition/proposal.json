@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$, let $\\gamma(G)$ be the minimum size of a dominating set. A set $D \\subseteq V(G)$ dominates $G$ if every vertex outside $D$ is adjacent to a vertex in $D$.",
+      "id": "ordinary-domination",
+      "lean_fragment": "∀ x ∉ D, ∃ y ∈ D, G.Adj x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$, let $\\gamma(G)$ be the minimum size of a dominating set.",
+      "id": "least-cardinality",
+      "lean_fragment": "sInf {n : ℕ | ∃ D : Finset V, Vizing.Dominates G D ∧ D.card = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Cartesian product $G\\mathbin{\\square}H$ has vertex set $V(G)\\times V(H)$. Two vertices $(g,h)$ and $(g',h')$ are adjacent precisely when $g=g'$ and $hh'\\in E(H)$, or $h=h'$ and $gg'\\in E(G)$.",
+      "id": "cartesian-product",
+      "lean_fragment": "G.boxProd H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$G$ and $H$ are finite simple undirected graphs. Disconnected graphs and graphs with isolated vertices are included. For the graph with no vertices, the domination number is zero.",
+      "id": "all-finite-simple-factors",
+      "lean_fragment": "∀ (V : Type u) (W : Type v) [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vizing conjectured that for every pair of finite simple graphs $G,H$,\n$$\n\\gamma(G\\mathbin{\\square}H)\\geq\\gamma(G)\\gamma(H).\n$$",
+      "id": "product-lower-bound",
+      "lean_fragment": "Vizing.dominationNumber G * Vizing.dominationNumber H ≤\n      Vizing.dominationNumber (G.boxProd H)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02b2f0387a624bb11d773863a2b284fbb9d5c189",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full product lower bound for every pair of finite simple graphs, using the minimum cardinality of dominating finsets and Mathlib’s Cartesian product.",
+      "credit": "Vadim G. Vizing’s 1968 restatement, §3, p. 126 of the Russian original, explicitly credits his own 1963 article [31]. Bréšar et al., Conjecture 1.1, p. 47, give the modern formulation. Aleksandra Tepeh lists the conjecture as unresolved in arXiv:2606.22428v2, §1, on 1 October 2026.",
+      "motivation": "The conjecture asks how small a dominating set of a Cartesian product can be in terms of the domination numbers of its two factors. A singleton factor gives equality.",
+      "statement": "For a finite simple graph $G$, let $\\gamma(G)$ be the minimum size of a dominating set. A set $D \\subseteq V(G)$ dominates $G$ if every vertex outside $D$ is adjacent to a vertex in $D$.\n\nThe Cartesian product $G\\mathbin{\\square}H$ has vertex set $V(G)\\times V(H)$. Two vertices $(g,h)$ and $(g',h')$ are adjacent precisely when $g=g'$ and $hh'\\in E(H)$, or $h=h'$ and $gg'\\in E(G)$.\n\nVizing conjectured that for every pair of finite simple graphs $G,H$,\n$$\n\\gamma(G\\mathbin{\\square}H)\\geq\\gamma(G)\\gamma(H).\n$$",
+      "title": "Vizing’s conjecture on domination in Cartesian products of graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标覆盖任意两个有限简单图，用支配有限集的最小基数定义支配数，并采用 Mathlib 的图笛卡尔积。",
+      "credit": "Vadim G. Vizing 在 1968 年俄文原刊第 3 节第 126 页重述此题，并回指自己 1963 年的论文 [31]。Bréšar 等人在第 47 页猜想 1.1 给出其现代写法。Aleksandra Tepeh 在 2026 年 10 月 1 日的 arXiv:2606.22428v2 第 1 节将其列为未决。",
+      "motivation": "该猜想用两个因子的普通支配数给出笛卡尔积最小支配集大小的下界。单顶点因子使等号成立。",
+      "statement": "对有限简单图 $G$，用 $\\gamma(G)$ 表示支配集的最小大小。若 $D\\subseteq V(G)$ 以外的每个顶点都与 $D$ 中的某个顶点相邻，则称 $D$ 为 $G$ 的支配集。\n\n笛卡尔积 $G\\mathbin{\\square}H$ 的顶点集为 $V(G)\\times V(H)$。两个顶点 $(g,h)$ 和 $(g',h')$ 相邻，当且仅当 $g=g'$ 且 $hh'\\in E(H)$，或 $h=h'$ 且 $gg'\\in E(G)$。\n\nVizing 猜想对任意两个有限简单图 $G,H$ 都有\n$$\n\\gamma(G\\mathbin{\\square}H)\\geq\\gamma(G)\\gamma(H).\n$$",
+      "title": "Vizing 关于图的笛卡尔积支配数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-212349-90EC-VizingCartesianProductDominationConjecture",
+  "review_scope": {
+    "boundary_cases": "An empty factor and its product both have domination number zero. Isolated vertices are forced into every dominating set. A singleton factor gives equality.",
+    "correspondence": {
+      "conclusion": "The domination number of the Cartesian product is at least the product of the factor domination numbers.",
+      "correspondence": "Vizing.Dominates and Vizing.dominationNumber encode the cover condition and its minimum. SimpleGraph.boxProd encodes Cartesian adjacency. wishpool_target_prop puts the factor-number product on the lesser side of the inequality.",
+      "definitions": "A dominating set covers all vertices outside it by adjacency, the domination number is its minimum cardinality, and Cartesian adjacency changes one coordinate along a factor edge.",
+      "hypotheses": "Two arbitrary finite simple undirected graphs on independent finite carriers.",
+      "reviewer": "site-review-N7Msw9YzmovK-3s9hm_BdyNgLR3DR97lVEZM2GOUVAI",
+      "scope": "The target captures the full ordinary-domination conjecture. Tepeh’s Question 14 concerns a separate equality for 1-limited domination on connected factors.",
+      "source_statement": "Vizing (1968), Russian original, §3 p. 126 first paragraph, asks whether β(L × K) ≥ β(L)β(K) for two graphs. His p. 125 defines β as the external stability number. Bréšar et al. (2012), Conjecture 1.1, p. 47, give the modern formulation."
+    },
+    "dependencies": "Lean 4.35.0 and the frozen Mathlib revision supply SimpleGraph.boxProd, Fintype for products, Finset and natural-number infima.",
+    "domains": "Two independent finite vertex types with Fintype instances, arbitrary SimpleGraph values, finite dominating sets, and cardinalities in ℕ.",
+    "nonvacuity": "The full vertex set dominates every graph, so the Nat.sInf is attained. Singleton and larger graphs provide instances of the universal quantifiers.",
+    "preparer": "site-publication-02b2f0387a624bb11d773863a2b284fbb9d5c189",
+    "reviewer": "site-review-N7Msw9YzmovK-3s9hm_BdyNgLR3DR97lVEZM2GOUVAI",
+    "source_sha256": "300ffa7192911697e4f58334c29131ab4c9329785b750a60a5709811eab83b7a",
+    "target_digest": "0efc935666bef6c0ebd9cf9d486ff60a26045f83284c0ed27685593ad244b4c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vadim G. Vizing"
+    ],
+    "locator": "Vizing (1968), §3, Russian print p. 126 (PDF p. 10), first paragraph. It credits Vizing (1963), reference [31]. Modern formulation in Bréšar et al. (2012), §1, Conjecture 1.1, equation (1), p. 47. Tepeh arXiv:2606.22428v2, §1, p. 2, cites the survey as [3].",
+    "path": "README.md",
+    "prior_credit": "Vadim G. Vizing first posed the problem in 1963, as documented in his 1968 restatement and in the survey by Bréšar et al. Clark and Suen established the universal factor 1/2 in 2000. Aliabadi and Krop give a universal factor 2/3 in arXiv:2607.01109v3, Theorem 1.3. Tepeh records the full conjecture as open in the introduction to arXiv:2606.22428v2.",
+    "revision": "02b2f0387a624bb11d773863a2b284fbb9d5c189",
+    "sha256": "300ffa7192911697e4f58334c29131ab4c9329785b750a60a5709811eab83b7a"
+  },
+  "source_digest": "300ffa7192911697e4f58334c29131ab4c9329785b750a60a5709811eab83b7a",
+  "sources": {
+    "README.md": {
+      "sha256": "300ffa7192911697e4f58334c29131ab4c9329785b750a60a5709811eab83b7a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Prod\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Order.Lattice.Nat\n\nuniverse u v\n\n/-- Every vertex outside the set has a neighbor in the set. -/\ndef Vizing.Dominates {V : Type u} (G : SimpleGraph V) (D : Finset V) : Prop :=\n  ∀ x ∉ D, ∃ y ∈ D, G.Adj x y\n\n/-- The least cardinality of a dominating set. The full vertex set is feasible. -/\nnoncomputable def Vizing.dominationNumber {V : Type u} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ D : Finset V, Vizing.Dominates G D ∧ D.card = n}\n\n/-- Vizing's conjecture for the ordinary domination numbers of finite simple graphs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) (W : Type v) [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),\n    Vizing.dominationNumber G * Vizing.dominationNumber H ≤\n      Vizing.dominationNumber (G.boxProd H)\n",
+    "state": "preparing",
+    "target_digest": "0efc935666bef6c0ebd9cf9d486ff60a26045f83284c0ed27685593ad244b4c7"
+  },
+  "target_id": "proposition"
+}
